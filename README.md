@@ -23,15 +23,14 @@ Scan files for active traps and privacy leaks before sharing, strip hidden metad
 ## Download and install
 
 1. Open the [latest release](https://github.com/Nightmare13123/MetaShieldZ/releases/latest).
-2. Under **Assets**, download **`MetaShieldZ-Setup-<version>.exe`** (and optionally **`SHA256SUMS.txt`** to verify the installer hash).
+2. Under **Assets**, download **`MetaShieldZ-Setup-<version>.exe`**.
 3. Run the installer and open **MetaShieldZ**. During setup you can optionally add **Clean with MetaShieldZ** and **Audit with MetaShieldZ** to the Windows Explorer right-click menu. Drag files or folders into any tab to begin.
 
-All file scanning, sanitization, Ghost camouflage, OCR, and forensic auditing run locally on 64-bit Windows 10 or 11 with no account, cloud upload, or telemetry. An internet connection is used only for GitHub update checks, in-app SHA-256-verified installer downloads, and optional GitHub Issues feedback. Available in **English and Spanish** (auto-detected from Windows, with live switching inside the app).
+MetaShieldZ is a desktop application built with **PySide6 (Qt)**. All file scanning, sanitization, Ghost camouflage, OCR, and forensic auditing run locally on 64-bit Windows 10 or 11 with no account, cloud upload, or telemetry. An internet connection is used only for GitHub update checks, in-app installer downloads, and optional GitHub Issues feedback. Available in **English and Spanish** (auto-detected from Windows, with live switching inside the app).
 
 | Release asset | What it gives you |
 | --- | --- |
 | `MetaShieldZ-Setup-<version>.exe` | The Windows desktop application, including bundled offline RapidOCR models for Ghost Render and Advanced Forensic Detection. Start here for a new installation or update. |
-| `SHA256SUMS.txt` | Official SHA-256 checksum to verify the integrity of the installer before running it. |
 
 ## Clean metadata and threat radar
 
@@ -78,11 +77,11 @@ Inspect files in a dedicated **100% read-only** workspace—files are never open
 
 ## Advanced protection and settings
 
-- **Privacy presets:** Switch between **Standard**, **Balanced** (default), **Extreme**, and **Custom** configurations in one click.
-- **Anti-pHash perceptual decorrelation (Level 2):** Optional reverse-image-search evasion (**Subtle**, **Balanced**, **Aggressive**) that breaks 2D-DCT perceptual hashes while keeping photos visually natural.
-- **Structural container normalization (Level 3):** Canonical ECMA-376/ODF ZIP repacking, cryptographically random canonical PDF trailer `/ID`, and SFNT checksum-preserving embedded font path cleanup.
-- **Ghost Render & Anti-MIC (Level 4):** Flattens hostile PDFs at 150, 300, or 600 DPI to permanently remove fake redactions, hidden text, and scripts, neutralizes laser printer yellow tracking dots (MIC), and optionally rebuilds a searchable text layer offline using bundled RapidOCR models (with automatic GPU/CPU detection).
-- **Windows tracks & daily use:** Strips NTFS `Zone.Identifier` Alternate Data Streams and equalizes file timestamps, supports optional JSON metadata backups, offers per-user Windows Explorer context-menu integration during setup, checks GitHub Releases for updates with in-app SHA-256-verified installer downloads, and includes built-in feedback via GitHub Issues.
+- **Preset modes:** Switch between **Standard** (fastest, 100% lossless metadata cleanup and `Zone.Identifier` removal), **Balanced** (recommended default, adding filesystem timestamp neutralization), **Extreme** (enables Anti-pHash and Ghost Render with Anti-MIC & OCR), and **Custom** (configure every option manually).
+- **Lossless cleaning & container normalization:** Strips EXIF, XMP, IPTC, comments, and hidden document traces without re-encoding image pixels (preserving JPEG orientation by default), while automatically normalizing Office/ODF ZIP packaging, PDF trailer `/ID`s, and embedded font paths.
+- **Perceptual decorrelation (Anti-pHash):** Optional reverse-image-search evasion (**Subtle**, **Balanced**, **Aggressive**) using adaptive perimeter micro-cropping, subpixel Lanczos resampling, and imperceptible dithering to alter 2D-DCT perceptual hashes while keeping photos visually natural.
+- **Ghost Render & Anti-MIC (PDF):** Optional blind PDF flattening at 150, 300, or 600 DPI to permanently remove fake redactions, hidden layers, and scripts, neutralize laser printer yellow tracking dots (MIC), and optionally rebuild a searchable text layer offline using bundled RapidOCR models (with automatic GPU/CPU detection).
+- **Windows tracks & daily use:** Strips NTFS `Zone.Identifier` Alternate Data Streams and neutralizes file timestamps, supports optional JSON metadata backups, offers per-user Windows Explorer context-menu integration during setup, checks GitHub Releases for updates with in-app SHA-256-verified installer downloads, and includes built-in feedback via GitHub Issues.
 
 ---
 
